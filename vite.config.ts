@@ -68,6 +68,10 @@ export default defineConfig({
         htmlWhitespaceSensitivity: 'css',
         ignorePatterns: [
             '.github/**',
+            // The original HTML site stays untouched at the repo root.
+            'index.html',
+            'css/**',
+            'images/**',
             'composer.json',
             'resources/js/components/ui/*',
             'resources/views/mail/*',
