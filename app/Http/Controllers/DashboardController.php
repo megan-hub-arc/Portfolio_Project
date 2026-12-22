@@ -21,6 +21,8 @@ class DashboardController extends Controller
             'projectCount' => $isOwner ? Project::count() : null,
             'categoryCount' => $isOwner ? Project::query()->distinct()->count('category') : null,
             'latestProject' => $isOwner ? Project::query()->latest()->latest('id')->first() : null,
+            // Every project, newest first, for the overview table and preview panel.
+            'projects' => $isOwner ? Project::query()->latest()->latest('id')->get() : null,
         ]);
     }
 }
