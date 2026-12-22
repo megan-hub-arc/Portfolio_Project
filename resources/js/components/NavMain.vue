@@ -8,6 +8,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
+import { toUrl } from '@/lib/utils';
 import type { NavItem } from '@/types';
 
 defineProps<{
@@ -15,6 +16,10 @@ defineProps<{
 }>();
 
 const { isCurrentUrl } = useCurrentUrl();
+
+// Links that leave this site (such as the repository) open in a new tab.
+const isExternal = (href: NavItem['href']): boolean =>
+    typeof href === 'string' && /^https?:\/\//.test(href);
 </script>
 
 <template>
@@ -27,7 +32,16 @@ const { isCurrentUrl } = useCurrentUrl();
                     :is-active="isCurrentUrl(item.href)"
                     :tooltip="item.title"
                 >
-                    <Link :href="item.href">
+                    <a
+                        v-if="isExternal(item.href)"
+                        :href="toUrl(item.href)"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <component :is="item.icon" />
+                        <span>{{ item.title }}</span>
+                    </a>
+                    <Link v-else :href="item.href">
                         <component :is="item.icon" />
                         <span>{{ item.title }}</span>
                     </Link>

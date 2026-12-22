@@ -3,12 +3,10 @@ import { Link, usePage } from '@inertiajs/vue3';
 import { FolderGit2, FolderKanban, Globe, LayoutGrid } from '@lucide/vue';
 import { computed } from 'vue';
 import AppLogo from '@/components/AppLogo.vue';
-import NavFooter from '@/components/NavFooter.vue';
 import NavMain from '@/components/NavMain.vue';
 import {
     Sidebar,
     SidebarContent,
-    SidebarFooter,
     SidebarHeader,
     SidebarMenu,
     SidebarMenuButton,
@@ -37,21 +35,22 @@ const mainNavItems = computed<NavItem[]>(() => {
         });
     }
 
+    // Everyone sees the public portfolio and the repository, in the same list.
+    items.push(
+        {
+            title: 'Public Portfolio',
+            href: '/',
+            icon: Globe,
+        },
+        {
+            title: 'Repository',
+            href: 'https://github.com/megan-hub-arc/Portfolio_Project',
+            icon: FolderGit2,
+        },
+    );
+
     return items;
 });
-
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Public Portfolio',
-        href: '/',
-        icon: Globe,
-    },
-    {
-        title: 'Repository',
-        href: 'https://github.com/megan-hub-arc/Portfolio_Project',
-        icon: FolderGit2,
-    },
-];
 </script>
 
 <template>
@@ -71,10 +70,6 @@ const footerNavItems: NavItem[] = [
         <SidebarContent>
             <NavMain :items="mainNavItems" />
         </SidebarContent>
-
-        <SidebarFooter>
-            <NavFooter :items="footerNavItems" />
-        </SidebarFooter>
     </Sidebar>
     <slot />
 </template>
