@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
-import { FolderGit2, FolderKanban, Globe, LayoutGrid } from '@lucide/vue';
+import {
+    FolderGit2,
+    FolderKanban,
+    Globe,
+    Inbox,
+    LayoutGrid,
+} from '@lucide/vue';
 import { computed } from 'vue';
 import AppLogo from '@/components/AppLogo.vue';
 import NavMain from '@/components/NavMain.vue';
@@ -26,13 +32,21 @@ const mainNavItems = computed<NavItem[]>(() => {
         },
     ];
 
-    // Only the portfolio owner sees the project management page.
+    // Only the portfolio owner sees project management and the inbox.
     if (page.props.auth.user.is_owner) {
-        items.push({
-            title: 'Manage Projects',
-            href: '/projects/manage',
-            icon: FolderKanban,
-        });
+        items.push(
+            {
+                title: 'Manage Projects',
+                href: '/projects/manage',
+                icon: FolderKanban,
+            },
+            {
+                title: 'Inbox',
+                href: '/messages',
+                icon: Inbox,
+                badge: Number(page.props.unreadMessages ?? 0),
+            },
+        );
     }
 
     // Everyone sees the public portfolio and the repository, in the same list.
