@@ -142,3 +142,15 @@
         @apply bg-background text-foreground;
     }
 }
+
+/* FormKit's Genesis theme uses dark text; follow the app's light and dark theme instead. */
+input.formkit-input:not([type='submit'], [type='checkbox'], [type='radio']),
+textarea.formkit-input,
+select.formkit-input {
+    color: var(--foreground);
+    background-color: transparent;
+}
+
+.formkit-input::placeholder {
+    color: var(--muted-foreground);
+}
