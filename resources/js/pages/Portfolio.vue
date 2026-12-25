@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
 import AboutSection from '@/components/portfolio/AboutSection.vue';
+import ContactSection from '@/components/portfolio/ContactSection.vue';
 import ExperienceSection from '@/components/portfolio/ExperienceSection.vue';
 import HeroSection from '@/components/portfolio/HeroSection.vue';
 import PortfolioHeader from '@/components/portfolio/PortfolioHeader.vue';
@@ -25,6 +26,7 @@ defineProps<{
             <SkillsSection />
             <ProjectsSection :projects="projects" />
             <ExperienceSection />
+            <ContactSection />
         </main>
         <footer
             class="border-t px-4 py-8 text-center text-sm text-muted-foreground"

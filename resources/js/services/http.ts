@@ -29,7 +29,7 @@ export function requestFailure(error: unknown): RequestFailure {
                 };
             case 403:
                 return {
-                    message: 'Only the portfolio owner can change projects.',
+                    message: 'Only the portfolio owner can do this.',
                     fields: {},
                 };
             case 419:
